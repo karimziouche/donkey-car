@@ -1,0 +1,10 @@
+<section class="container catalogue">
+  <h1>Toutes nos voitures</h1>
+  <p class="count">{{ cars().length }} voitures disponibles</p>
+
+  <div class="grid">
+    @for (car of cars(); track car.id) {
+      <app-car-card [car]="car" />
+    }
+  </div>
+</section>

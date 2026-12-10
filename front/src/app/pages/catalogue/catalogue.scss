@@ -1,0 +1,16 @@
+.catalogue {
+  padding-top: 64px;
+  padding-bottom: 96px;
+}
+
+.count {
+  margin: 16px 0 32px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 32px;
+}

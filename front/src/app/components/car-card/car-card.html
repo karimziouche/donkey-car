@@ -1,0 +1,17 @@
+<a class="card" [routerLink]="['/voitures', car().id]">
+  <div class="card-image">
+    @if (car().image) {
+      <img [src]="'/cars/' + car().image" [alt]="car().brand + ' ' + car().model">
+    }
+  </div>
+
+  <div class="card-body">
+    <p class="card-title">{{ car().brand }} {{ car().model }}</p>
+    <p class="card-info">{{ car().category }} · {{ car().seats }} places  · {{ car().transmission }}</p>
+
+    <div class="card-footer">
+      <p class ="card-price">{{ car().pricePerDay }}€ / jour</p>
+      <span class="btn btn-primary card-btn">Réserver</span>
+    </div>
+  </div>
+</a>
