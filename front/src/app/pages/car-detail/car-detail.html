@@ -1,0 +1,55 @@
+@if (car(); as car) {
+  <section class="container detail">
+    <a routerLink="/voitures" class="back">← Retour au catalogue</a>
+
+    <div class="detail-grid">
+
+      <div class="detail-image">
+        @if (car.image) {
+          <img [src]="'/cars/' + car.image" [alt]="car.brand + ' ' + car.model">
+        }
+      </div>
+
+      <div class="detail-info">
+        <h1>{{ car.brand }} {{ car.model }}</h1>
+        <p class="subtitle">{{ car.category }} · {{ car.fuel }} · {{ car.transmission }}</p>
+
+        <div class="booking">
+          <p class="price">{{ car.pricePerDay }}€ <span>/ jour</span></p>
+
+          <div class="dates">
+            <label>
+              Date de début
+              <input type="date" [value]="startDate()" (input)="startDate.set($any($event.target).value)">
+            </label>
+            <label>
+              Date de fin
+              <input type="date" [value]="endDate()" (input)="endDate.set($any($event.target).value)">
+            </label>
+          </div>
+
+          @if (days() > 0) {
+            <div class="total">
+              <span>Total ({{ days() }} jours)</span>
+              <strong>{{ total() }}€</strong>
+            </div>
+          }
+
+          <button class="btn btn-primary book-btn" [disabled]="days() === 0">Réserver</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Caractéristiques</h2>
+    <ul class="features">
+      <li>{{ car.seats }} places</li>
+      <li>{{ car.transmission }}</li>
+      <li>{{ car.fuel }}</li>
+      <li>{{ car.category }}</li>
+    </ul>
+
+    @if (car.description) {
+      <p class="description">{{ car.description }}</p>
+    }
+  </section>
+}
