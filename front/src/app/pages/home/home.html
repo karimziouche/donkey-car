@@ -1,0 +1,55 @@
+<section class="container hero">
+  <div class="hero-text">
+    <h1>Louez la voiture qu'il vous faut, en quelques clics</h1>
+    <p class="hero-subtitle">Choisissez vos dates, on s'occupe du reste.</p>
+
+    <form class="search" (submit)="search(); $event.preventDefault()">
+      <label>
+        Date de début
+        <input type="date" [value]="startDate()" (input)="startDate.set($any($event.target).value)">
+      </label>
+      <label>
+        Date de fin
+        <input type="date" [value]="endDate()" (input)="endDate.set($any($event.target).value)">
+      </label>
+      <button type="submit" class="btn btn-primary">Rechercher</button>
+    </form>
+  </div>
+
+  <div class="hero-image">
+    <img src="/hero.jpg" alt="Intérieur d'une voiture" />
+  </div>
+
+</section>
+
+<section class="container cars">
+  <h2>Nos voitures</h2>
+  <div class="grid">
+    @for (car of featuredCars(); track car.id) {
+      <app-car-card [car]="car" />
+    }
+  </div>
+  <a routerLink="/voitures" class="btn btn-secondary">Voir toutes les voitures</a>
+</section>
+
+<section class="how">
+  <div class="container">
+    <h2>Comment ça marche?</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>Choisissez vos dates</h3>
+        <p>Indiquez quand vous avez besoin d'une voiture.</p>
+      </div>
+
+      <div class="step">
+        <h3>Réservez votre voiture</h3>
+        <p>Choisissez la voiture qui vous convient le mieux.</p>
+      </div>
+
+      <div class="step">
+        <h3>Prenez la route</h3>
+        <p>Récupérez les clés et partez!</p>
+      </div>
+    </div>
+  </div>
+</section>
