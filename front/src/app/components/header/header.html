@@ -6,8 +6,13 @@
     </div>
 
     <div class="header-right">
-      <a routerLink="/connexion" class="nav-link">Connexion</a>
-      <a routerLink="/inscription" class="btn btn-primary">Inscription</a>
+      @if (auth.user(); as user) {
+        <span class="hello">Bonjour {{ user.firstName }}</span>
+        <button type="button" class="btn btn-secondary" (click)="auth.logout()">Déconnexion</button>
+      } @else {
+        <a routerLink="/connexion" class="nav-link">Connexion</a>
+        <a routerLink="/inscription" class="btn btn-primary">Inscription</a>
+      }
     </div>
   </div>
 </header>
